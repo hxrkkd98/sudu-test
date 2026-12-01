@@ -1,0 +1,6 @@
+{
+  "watch": ["src", ".env"],
+  "ignore": ["src/generated"],
+  "ext": "js,ts,json",
+  "exec": "node --env-file=.env src/server.js"
+}

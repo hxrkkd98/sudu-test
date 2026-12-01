@@ -1,0 +1,18 @@
+# OPTIONAL: Docker alternative to DBngin/Homebrew for local Postgres.
+# Tables are created by Prisma (`npm run db:migrate:dev`), not by this file.
+# If you use this, set DATABASE_URL to postgresql://app:app_password@localhost:5432/sudu
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: app_password
+      POSTGRES_DB: sudu
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:
