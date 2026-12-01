@@ -4,7 +4,7 @@ A prototype module of SuDu AI's ERP/MES platform: floor managers create producti
 
 | | |
 | :--- | :--- |
-| **Live demo** | _Not deployed yet._ After deploying, add the URLs here: frontend `https://sudu-client.onrender.com`, API `https://sudu-api.onrender.com/healthz` |
+| **Live demo** | **https://sudu-client.onrender.com/login** (API health: https://sudu-api.onrender.com/healthz). Hosted on Render's free tier, so the first request after ~15 min idle can take up to a minute while the server wakes up. |
 | **Demo login** | `demo@sudu.ai` / `demo12345` (created by the seed script) |
 | **Spec** | [prd.md](prd.md) |
 
