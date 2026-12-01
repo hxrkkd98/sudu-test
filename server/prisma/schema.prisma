@@ -1,0 +1,47 @@
+// Prisma schema: the single source of truth for the database structure.
+// After editing, run `npm run db:migrate:dev -- --name <change>` to create a migration.
+
+generator client {
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat = "esm"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id           Int      @id @default(autoincrement())
+  email        String   @unique
+  passwordHash String   @map("password_hash")
+  name         String?
+  /// Bump to invalidate every refresh token issued to this user ("log out all devices").
+  tokenVersion Int      @default(0) @map("token_version")
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@map("users")
+}
+
+/// Stored in Postgres as the exact strings the API exposes.
+enum OrderStatus {
+  PENDING     @map("Pending")
+  IN_PROGRESS @map("In Progress")
+  COMPLETED   @map("Completed")
+
+  @@map("order_status")
+}
+
+model ProductionOrder {
+  id          Int         @id @default(autoincrement())
+  productName String      @map("product_name")
+  quantity    Int
+  status      OrderStatus @default(PENDING)
+  dueDate     DateTime    @map("due_date") @db.Date
+  createdAt   DateTime    @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime    @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@index([status])
+  @@index([dueDate])
+  @@map("production_orders")
+}
